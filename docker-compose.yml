@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    container_name: leadgen-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # Helps reload pick up changes reliably on Docker Desktop (macOS/Windows).
+      - WATCHFILES_FORCE_POLLING=true
+    volumes:
+      - .:/app
