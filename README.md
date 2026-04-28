@@ -11,6 +11,11 @@ Create a `.env` file in the project root:
 - **`PLACES_API`**: Google Places API endpoint (example: `https://places.googleapis.com/v1/places:searchText`)
 - **`PLACES_API_KEY`**: Google Places API key (used if not found in DB credentials)
 - **`FIELDMASK`**: field mask for Places API response
+- **`JWT_SECRET`**: secret key used to sign JWT tokens
+- **`JWT_ALGORITHM`**: JWT signing algorithm (example: `HS256`)
+- **`JWT_EXPIRATION`**: token expiry duration in seconds (example: `86400` for 24 hours)
+
+> The `.env` file is loaded via `python-dotenv` at startup. All environment variables must be present or auth will fail.
 
 ## Run locally
 
@@ -38,6 +43,44 @@ docker compose up --build
 - `.env` changes trigger reload (uvicorn reload includes `.env`).
 
 ## API
+
+### POST `/register`
+Registers a new user. Fails if username or email already exists.
+
+Request body:
+```json
+{
+  "username": "john",
+  "email": "john@example.com",
+  "password": "secret123"
+}
+```
+
+Validation rules:
+- `username`: 3–50 characters
+- `email`: must be a valid email format
+- `password`: 6–128 characters
+
+### POST `/login`
+Authenticates a user and returns a JWT token. Accepts either `username` or `email` along with `password`.
+
+Request body:
+```json
+{
+  "email": "john@example.com",
+  "password": "secret123"
+}
+```
+
+Response:
+```json
+{
+  "message": "Login successful",
+  "username": "john",
+  "email": "john@example.com",
+  "token": "<jwt>"
+}
+```
 
 ### POST `/generate-lead`
 Generates leads from Google Places and stores them in MongoDB (`generated_leads`).

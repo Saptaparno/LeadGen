@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from routers.LeadGenerationRouter import lead_router
-from routers.GetGeneratedLeadsRouter import getleads_router 
+from routers.GetGeneratedLeadsRouter import getleads_router
+from routers.UserRegistrationRouter import user_registration_router
+from routers.UserLoginRouter import user_login_router
 from fastapi.middleware.cors import CORSMiddleware  
 import uvicorn  
 
@@ -16,6 +18,9 @@ app.add_middleware(
 
 app.include_router(lead_router)
 app.include_router(getleads_router)
+app.include_router(user_registration_router)
+app.include_router(user_login_router)
+
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)

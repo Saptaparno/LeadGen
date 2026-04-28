@@ -1,14 +1,15 @@
+from middleware.auth import get_current_user
 from models.LeadRequest import LeadRequest
 from models.LeadResponse import LeadResponse
 from controllers.LeadGenerationController import handle_lead_request    
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from config.db import db_client
 from bson import ObjectId
 
 lead_router = APIRouter()
 
 @lead_router.post("/generate-lead", response_model=LeadResponse)
-async def generate_lead_endpoint(lead_request: LeadRequest) -> LeadResponse:
+async def generate_lead_endpoint(lead_request: LeadRequest, current_user: str = Depends(get_current_user)) -> LeadResponse:
     try:
         lead_response = await handle_lead_request(lead_request)
         db = db_client.get_db_client().leads
