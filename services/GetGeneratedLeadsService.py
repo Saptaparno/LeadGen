@@ -8,7 +8,7 @@ async def get_generated_leads(
     search: str | None = None,
     min_rating: float | None = None,
     max_rating: float | None = None,
-    skip: int = 0,
+    page: int = 1,
     limit: int = 20,
 ) -> GetLeadsPage:
     try:
@@ -39,14 +39,11 @@ async def get_generated_leads(
 
         mongo_filter = filters[0] if len(filters) == 1 else ({"$and": filters} if filters else {})
 
-        safe_skip = max(skip, 0)
-        safe_limit = min(max(limit, 1), 200)
-
+        skip = (page - 1) * limit
         total = await collection.count_documents(mongo_filter)
-        total_pages = (total + safe_limit - 1) // safe_limit if total else 0
-        page = (safe_skip // safe_limit) + 1 if total_pages else 0
+        total_pages = (total + limit - 1) // limit if total else 0
 
-        cursor = collection.find(mongo_filter).skip(safe_skip).limit(safe_limit)
+        cursor = collection.find(mongo_filter).skip(skip).limit(limit)
         async for lead in cursor:
             leads.append(GetLeads(
                 name=lead.get("name", ""),
@@ -58,8 +55,7 @@ async def get_generated_leads(
         return GetLeadsPage(
             leads=leads,
             total=total,
-            skip=safe_skip,
-            limit=safe_limit,
+            limit=limit,
             page=page,
             total_pages=total_pages,
         )
