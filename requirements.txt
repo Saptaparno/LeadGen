@@ -6,3 +6,4 @@ motor
 pymongo
 passlib[bcrypt]
 bcrypt<4.0
+PyJWT

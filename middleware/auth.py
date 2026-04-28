@@ -11,8 +11,6 @@ JWT_SECRET = os.getenv("JWT_SECRET")
 JWT_ALGORITHM = os.getenv("JWT_ALGORITHM")
 JWT_EXPIRATION = os.getenv("JWT_EXPIRATION")
 
-jwt = jwt.PyJWT()
-
 def create_access_token(data: dict) -> str:
         to_encode = data.copy()
         expire = datetime.utcnow() + timedelta(seconds=int(JWT_EXPIRATION))
