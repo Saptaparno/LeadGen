@@ -5,4 +5,4 @@ class LeadRequest(BaseModel):
     location: str
     sector: str
     sub_sector: str
-    rating: float
+    rating: str
