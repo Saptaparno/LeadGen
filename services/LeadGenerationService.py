@@ -21,7 +21,7 @@ async def generate_lead(lead_request: LeadRequest)-> LeadResponse:
                 headers={"Content-Type":"application/json", 
                 "X-Goog-Api-Key":KEY, 
                 "X-Goog-FieldMask":FIELDMASK},
-                json ={"textQuery": f"Find me {lead_request.name} in {lead_request.location} at {lead_request.sector}"})
+                json ={"textQuery": f"Find me {lead_request.name} in {lead_request.location} at {lead_request.sub_sector}, {lead_request.sector} with {lead_request.rating}"})
     except Exception as e:
             raise ValueError(f"Error: {e}")
     if response.status_code == 200:
