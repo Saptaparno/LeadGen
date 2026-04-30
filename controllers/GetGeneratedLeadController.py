@@ -1,5 +1,4 @@
-from models.GetLeads import GetLeads
-from models.GetLeadsPage import GetLeadsPage
+from models.GetLeads import GetLeadsPage
 from services.GetGeneratedLeadsService import get_generated_leads
 
 async def handle_get_leads_request(

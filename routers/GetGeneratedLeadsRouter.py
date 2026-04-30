@@ -1,5 +1,5 @@
 from middleware.auth import get_current_user
-from models.GetLeadsPage import GetLeadsPage
+from models.GetLeads import GetLeadsPage
 from controllers.GetGeneratedLeadController import handle_get_leads_request
 from fastapi import APIRouter, Depends
 

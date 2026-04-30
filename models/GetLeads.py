@@ -6,3 +6,10 @@ class GetLeads(BaseModel):
     address : str
     website : str
     rating : float
+
+class GetLeadsPage(BaseModel):
+    leads: list[GetLeads]
+    total: int
+    limit: int
+    page: int
+    total_pages: int    

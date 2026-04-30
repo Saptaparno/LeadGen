@@ -6,6 +6,9 @@ class Lead(BaseModel):
     address : str
     website : str
     rating : float
+    location: str
+    sector: str
+    sub_sector: str
 
 class LeadResponse(BaseModel):
     leads : list[Lead]

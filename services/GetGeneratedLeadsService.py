@@ -1,6 +1,5 @@
 from config.db import db_client
-from models.GetLeads import GetLeads
-from models.GetLeadsPage import GetLeadsPage
+from models.GetLeads import GetLeads, GetLeadsPage
 import re
 
 
