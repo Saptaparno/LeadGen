@@ -54,7 +54,7 @@ async def get_folders() -> GetFoldersList:
         raise HTTPException(status_code=403, detail=f"Error occurred: {e}")    
 
 
-async def assign_lead_to_folder(lead_id: str, folder_id: str) -> str:
+async def assign_leads_to_folder(lead_ids: list[str], folder_id: str) -> str:
     try:
         db = db_client.get_db_client().leads
         folders_collection = db["folders"]
@@ -64,14 +64,22 @@ async def assign_lead_to_folder(lead_id: str, folder_id: str) -> str:
         if not folder:
             raise HTTPException(status_code=404, detail="Folder not found.")
 
-        result = await leads_collection.update_one(
-            {"_id": ObjectId(lead_id)},
+        try:
+            object_ids = [ObjectId(lid) for lid in lead_ids]
+        except Exception:
+            raise HTTPException(status_code=400, detail="Invalid lead_id in list.")
+
+        result = await leads_collection.update_many(
+            {"_id": {"$in": object_ids}},
             {"$set": {"folder_id": folder_id}},
         )
         if result.matched_count == 0:
-            raise HTTPException(status_code=404, detail="Lead not found.")
+            raise HTTPException(status_code=404, detail="No matching leads found.")
 
-        return "Lead assigned to folder successfully."
+        msg = f"{result.matched_count} lead(s) assigned to folder successfully."
+        if result.matched_count < len(lead_ids):
+            msg += f" ({len(lead_ids) - result.matched_count} id(s) did not match any lead.)"
+        return msg
     except HTTPException:
         raise
     except Exception as e:

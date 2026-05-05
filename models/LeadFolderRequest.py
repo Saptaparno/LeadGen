@@ -1,7 +1,6 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
-class AssignLeadToFolderRequest(BaseModel):
-    lead_id: str
+class AssignLeadsToFolderRequest(BaseModel):
+    lead_ids: list[str] = Field(min_length=1)
     folder_id: str
-

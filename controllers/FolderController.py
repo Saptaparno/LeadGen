@@ -1,9 +1,8 @@
-from bson import ObjectId
 from config.db import db_client
 from models.FolderRequest import GetFoldersList
 from models.GetLeads import GetLeads
 from services.FolderService import (
-    assign_lead_to_folder,
+    assign_leads_to_folder,
     create_folder,
     delete_folder,
     edit_folder,
@@ -42,9 +41,11 @@ async def handle_get_folders() -> GetFoldersList:
         raise HTTPException(status_code=403, detail=f"Error occurred: {e}")    
 
 
-async def handle_assign_lead_to_folder(lead_id: str, folder_id: str) -> str:
+async def handle_assign_leads_to_folder(lead_ids: list[str], folder_id: str) -> str:
     try:
-        return await assign_lead_to_folder(lead_id, folder_id)
+        return await assign_leads_to_folder(lead_ids, folder_id)
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=403, detail=f"Error occurred: {e}")
 
