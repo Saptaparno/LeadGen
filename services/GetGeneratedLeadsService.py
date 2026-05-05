@@ -45,11 +45,13 @@ async def get_generated_leads(
         cursor = collection.find(mongo_filter).skip(skip).limit(limit)
         async for lead in cursor:
             leads.append(GetLeads(
+                lead_id=str(lead.get("_id")) if lead.get("_id") is not None else None,
                 name=lead.get("name", ""),
                 phone_number=lead.get("phone_number", ""),
                 address=lead.get("address", ""),
                 website=lead.get("website", ""),
-                rating=lead.get("rating", 0)
+                rating=lead.get("rating", 0),
+                folder_id=str(lead.get("folder_id")) if lead.get("folder_id") is not None else None,
             ))
         return GetLeadsPage(
             leads=leads,

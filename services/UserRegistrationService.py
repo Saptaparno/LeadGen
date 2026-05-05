@@ -16,7 +16,8 @@ async def register_user(user_details: UserDetails) -> str:
             await collection.insert_one({
                 "username": user_details.username,
                 "email": user_details.email,
-                "password": hash_password(user_details.password)
+                "password": hash_password(user_details.password),
+                "folders": user_details.folders,
             })
             return (f"User {user_details.username} registered successfully")
         else:

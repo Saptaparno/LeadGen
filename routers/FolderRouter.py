@@ -1,11 +1,21 @@
 from models.FolderRequest import CreateFolder, EditFolder
-from controllers.FolderController import handle_create_folder , handle_edit_folder, handle_delete_folder, handle_get_folders
+from models.LeadFolderRequest import AssignLeadToFolderRequest
+from controllers.FolderController import (
+    handle_assign_lead_to_folder,
+    handle_create_folder,
+    handle_delete_folder,
+    handle_edit_folder,
+    handle_get_folder_leads,
+    handle_get_folders,
+)
 from fastapi import HTTPException, APIRouter
 
 get_all_folders_router = APIRouter()
 create_folder_router = APIRouter()
 edit_folder_router = APIRouter()
 delete_folder_router = APIRouter()
+folder_leads_router = APIRouter()
+assign_lead_router = APIRouter()
 
 @create_folder_router.post("/create-folder")
 async def create_new_folder(folder_request: CreateFolder):
@@ -34,4 +44,19 @@ async def get_all_folders():
         return await handle_get_folders()
     except Exception as e:
         raise HTTPException(status_code=403, detail=f"Error occurred: {e}")
-    
+
+
+@folder_leads_router.get("/folders/{folder_id}/leads")
+async def get_leads_for_folder(folder_id: str):
+    try:
+        return await handle_get_folder_leads(folder_id)
+    except Exception as e:
+        raise HTTPException(status_code=403, detail=f"Error occurred: {e}")
+
+
+@assign_lead_router.put("/folders/assign-lead")
+async def assign_lead(payload: AssignLeadToFolderRequest):
+    try:
+        return await handle_assign_lead_to_folder(payload.lead_id, payload.folder_id)
+    except Exception as e:
+        raise HTTPException(status_code=403, detail=f"Error occurred: {e}")
