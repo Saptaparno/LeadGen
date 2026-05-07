@@ -42,4 +42,4 @@ async def generate_lead(lead_request: LeadRequest)-> LeadResponse:
         )
         return LeadResponse(leads=leads)
     else:
-        return(f"Error: {response.status_code} - {response.text}")
+        raise ValueError(f"Places API error: {response.status_code} - {response.text}")

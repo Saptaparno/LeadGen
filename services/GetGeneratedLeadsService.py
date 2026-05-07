@@ -3,6 +3,18 @@ from models.GetLeads import GetLeads, GetLeadsPage
 import re
 
 
+def mongo_document_to_get_leads(doc: dict) -> GetLeads:
+    return GetLeads(
+        lead_id=str(doc.get("_id")) if doc.get("_id") is not None else None,
+        name=doc.get("name", ""),
+        phone_number=doc.get("phone_number", ""),
+        address=doc.get("address", ""),
+        website=doc.get("website", ""),
+        rating=doc.get("rating", 0),
+        folder_id=str(doc.get("folder_id")) if doc.get("folder_id") is not None else None,
+    )
+
+
 async def get_generated_leads(
     search: str | None = None,
     min_rating: float | None = None,
@@ -44,15 +56,7 @@ async def get_generated_leads(
 
         cursor = collection.find(mongo_filter).skip(skip).limit(limit)
         async for lead in cursor:
-            leads.append(GetLeads(
-                lead_id=str(lead.get("_id")) if lead.get("_id") is not None else None,
-                name=lead.get("name", ""),
-                phone_number=lead.get("phone_number", ""),
-                address=lead.get("address", ""),
-                website=lead.get("website", ""),
-                rating=lead.get("rating", 0),
-                folder_id=str(lead.get("folder_id")) if lead.get("folder_id") is not None else None,
-            ))
+            leads.append(mongo_document_to_get_leads(lead))
         return GetLeadsPage(
             leads=leads,
             total=total,
